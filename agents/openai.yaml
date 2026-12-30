@@ -1,0 +1,4 @@
+interface:
+  display_name: "바이버스 광고 제작기"
+  short_description: "기존 프로젝트의 로고와 제품 이미지로 PC·모바일 광고를 만들어요"
+  default_prompt: "$vibers-ad-maker 로 이 프로젝트의 기존 에셋을 활용해 광고 배너 두 장을 만들어줘."
