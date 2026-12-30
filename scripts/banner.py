@@ -11,7 +11,10 @@ for key in ('name','title','cta','url','logo','photo','out','detail'):
 p.add_argument('--color', default='#193B37')
 p.add_argument('--light', action='store_true')
 p.add_argument('--studio',action='store_true')
+p.add_argument('--editorial',action='store_true')
 a = p.parse_args()
+if a.editorial and (a.studio or not a.photo or not a.detail):
+    p.error('Use --editorial with --photo and --detail, without --studio')
 if a.studio and not (a.photo and a.detail):
     p.error('--studio requires --photo and --detail')
 
@@ -135,6 +138,22 @@ for(const tag of ['strong','aside','b']){{
  const e=document.querySelector(tag);if(!e)continue;
  let n=parseFloat(getComputedStyle(e).fontSize);
  while(e.scrollWidth>(tag==='b'?{160 if mobile else 330}:{424 if mobile else 936}) && n>9)e.style.fontSize=(--n)+'px';
+}}
+</script>"""
+    if a.editorial:
+        page=page[:page.index('<style>')]+f"""<style>
+body{{margin:0;background:#fff5df;color:#162f46;font:700 24px system-ui,sans-serif;letter-spacing:-.035em}}
+.photo{{position:absolute;right:0;width:410px;height:100%;object-fit:cover;object-position:50% 36%;clip-path:ellipse(100% 190% at 100% 50%)}}
+main{{position:absolute;inset:0 430px 0 72px;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:8px;white-space:nowrap}}
+b{{color:{a.color};font-weight:800}}b:before{{content:'✦';margin-right:8px}}
+strong{{font-size:54px;line-height:1.12;letter-spacing:-.025em;word-spacing:.07em}}aside{{font-weight:500}}
+span{{position:absolute;right:462px;top:66px;background:#162f46;color:white;border-radius:40px;padding:13px 26px}}
+@media(max-width:700px){{.photo{{width:335px}}main{{inset:0 335px 0 26px;gap:14px}}b{{font-size:19px}}strong{{font-size:36px;line-height:1.15}}aside{{font-size:17px}}span{{display:none}}}}
+</style>{photo}<main><b>{html.escape(a.name)}</b><strong>{title}</strong><aside>{html.escape(a.detail)}</aside></main><span>{html.escape(a.cta)} ↗</span>
+<script nonce="fit">
+for(const tag of ['strong','aside','b','span']){{
+ const e=document.querySelector(tag);let n=parseFloat(getComputedStyle(e).fontSize);
+ while(e.scrollWidth>(tag==='span'?230:{278 if mobile else 790}) && n>9)e.style.fontSize=(--n)+'px';
 }}
 </script>"""
     with tempfile.TemporaryDirectory() as tmp:
